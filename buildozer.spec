@@ -10,10 +10,10 @@ orientation = portrait
 fullscreen = 0
 android.api = 31
 android.build_tools = 31.0.0
-p4a.branch = release
 android.arch = armeabi-v7a,arm64-v8a
 android.ndk = 21e
 android.accept_sdk_license = True
+log_level = 2
 
 [buildozer]
 log_level = 2
