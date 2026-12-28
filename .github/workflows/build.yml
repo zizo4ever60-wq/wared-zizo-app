@@ -5,10 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ArtemSBulgakov/buildozer-action@v1
-        with:
-          buildozer_command: debug
+      - name: Build with Buildozer
+        run: docker run --rm -v ${{ github.workspace }}:/home/user/hostapp -w /home/user/hostapp kivy/buildozer:latest android debug
       - uses: actions/upload-artifact@v4
         with:
-          name: ward-apk
+          name: apk
           path: bin/*.apk
