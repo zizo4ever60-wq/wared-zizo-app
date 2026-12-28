@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build with Buildozer
-        run: docker run --rm -v ${{ github.workspace }}:/home/user/hostapp -w /home/user/hostapp kivy/buildozer:latest android debug
+        run: docker run --rm -v ${{ github.workspace }}:/home/user/hostapp -w /home/user/hostapp kivy/buildozer:latest bash -c "yes | buildozer android debug"
       - uses: actions/upload-artifact@v4
         with:
           name: apk
