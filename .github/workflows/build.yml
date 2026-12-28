@@ -2,11 +2,18 @@ name: Build APK
 on: [push]
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y python3-pip python3-setuptools python3-dev git unzip openjdk-17-jdk libffi-dev libssl-dev
+          pip3 install --upgrade pip
+          pip3 install buildozer cython==0.29.33
       - name: Build with Buildozer
-        run: docker run --rm --entrypoint bash -v ${{ github.workspace }}:/home/user/hostcwd -v ${{ github.workspace }}/.buildozer:/home/user/hostcwd/.buildozer kivy/buildozer:latest -c "cd /home/user/hostcwd && grep -r '38.0.0rc2' /home/user/.venv --include='*.py' -l | xargs sed -i 's/38.0.0rc2/34.0.0/g' ; yes | buildozer -v android debug"
+        run: |
+          yes | buildozer -v android debug
       - uses: actions/upload-artifact@v4
         with:
           name: apk
