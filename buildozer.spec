@@ -3,20 +3,15 @@ title = Wared Zizo App
 package.name = waredzizoapp
 package.domain = org.zizo
 source.dir = .
-source.include_exts = py,png,jpg,kv,json,xlsx
 version = 0.2
-requirements = python3.11,kivy,openpyxl
+requirements = python3==3.11.8,kivy==2.3.0
 orientation = portrait
-fullscreen = 0
+fullscreen = 1
 android.api = 33
-android.minapi = 21
-android.build_tools = 33.0.0
-android.arch = armeabi-v7a,arm64-v8a
 android.ndk = 25b
-android.python_version = 3.11
-android.accept_sdk_license = True
-android.allow_backup = True
-log_level = 2
+android.arch = arm64-v8a
+p4a.python_version = 3.11.8
+android.permissions = INTERNET
 
 [buildozer]
 log_level = 2
